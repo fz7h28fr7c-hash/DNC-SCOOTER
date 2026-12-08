@@ -369,6 +369,20 @@
       "avista": 3590.0,
       "foto": "img/produtos/mini-caminhao-scania-branco.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Carrinho Policial",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "24V",
+      "autonomia": "Até 80 minutos",
+      "velocidade": "10 km/h",
+      "capacidade": "Até 60 kg",
+      "outras": "",
+      "avista": 1690.0,
+      "foto": "img/produtos/carrinho-policial-branco.webp",
+      "maxParcelas": null
     }
   ]
 }
