@@ -9,55 +9,88 @@
   "instagram": "",
   "mensagemPadrao": "Olá! Vim pelo site da DNC Scooters e gostaria de mais informações.",
   "avisoExemplo": true,
-  "modoTaxa": "acrescimo",
+  "modoTaxa": "mensal",
   "taxas": [
     {
-      "parcelas": 1,
-      "taxa": 0
-    },
-    {
       "parcelas": 2,
-      "taxa": 4.5
+      "taxa": 1.2
     },
     {
       "parcelas": 3,
-      "taxa": 5.5
+      "taxa": 1.2
     },
     {
       "parcelas": 4,
-      "taxa": 6.5
+      "taxa": 1.2
     },
     {
       "parcelas": 5,
-      "taxa": 7.5
+      "taxa": 1.2
     },
     {
       "parcelas": 6,
-      "taxa": 8.5
+      "taxa": 1.2
     },
     {
       "parcelas": 7,
-      "taxa": 9.5
+      "taxa": 0.5
     },
     {
       "parcelas": 8,
-      "taxa": 10.5
+      "taxa": 0.5
     },
     {
       "parcelas": 9,
-      "taxa": 11.5
+      "taxa": 0.5
     },
     {
       "parcelas": 10,
-      "taxa": 12.5
+      "taxa": 0.5
     },
     {
       "parcelas": 11,
-      "taxa": 13.5
+      "taxa": 0.5
     },
     {
       "parcelas": 12,
-      "taxa": 14.5
+      "taxa": 0.5
+    },
+    {
+      "parcelas": 13,
+      "taxa": 0.5
+    },
+    {
+      "parcelas": 14,
+      "taxa": 0.5
+    },
+    {
+      "parcelas": 15,
+      "taxa": 0.5
+    },
+    {
+      "parcelas": 16,
+      "taxa": 0.5
+    },
+    {
+      "parcelas": 17,
+      "taxa": 0.5
+    },
+    {
+      "parcelas": 18,
+      "taxa": 0.5
+    },
+    {
+      "parcelas": 19,
+      "taxa": 0.5
+    },
+    {
+      "parcelas": 20,
+      "taxa": 0.5
+    },
+    {
+      "parcelas": 21,
+      "taxa": 0.5
     }
-  ]
+  ],
+  "avisoParcelas": "*Sujeito a alteração pela bandeira do cartão."
 }

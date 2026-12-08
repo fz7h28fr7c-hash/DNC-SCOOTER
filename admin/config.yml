@@ -60,8 +60,10 @@ collections:
           - label: "Como aplicar a taxa"
             name: "modoTaxa"
             widget: "select"
-            default: "acrescimo"
+            default: "mensal"
             options:
+              - { label: "Juros ao mês (tabela Price): parcela fixa com juros compostos", value: "mensal" }
+              - { label: "Juros simples ao mês: total = à vista × (1 + taxa × parcelas)", value: "simples" }
               - { label: "Acréscimo: total = à vista × (1 + taxa)", value: "acrescimo" }
               - { label: "Repasse da maquininha: total = à vista ÷ (1 − taxa)", value: "repasse" }
           - label: "Taxas de parcelamento"
@@ -72,4 +74,5 @@ collections:
             fields:
               - { label: "Parcelas", name: "parcelas", widget: "number", value_type: "int" }
               - { label: "Taxa (%)", name: "taxa", widget: "number", value_type: "float", default: 0 }
+          - { label: "Observação abaixo das parcelas", name: "avisoParcelas", widget: "string", required: false }
           - { label: "Mostrar aviso de 'produtos de exemplo'", name: "avisoExemplo", widget: "boolean", default: false }
