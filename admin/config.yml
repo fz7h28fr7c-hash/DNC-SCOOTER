@@ -61,6 +61,7 @@ collections:
           - { label: "Nome da empresa", name: "empresa", widget: "string" }
           - { label: "WhatsApp (só números, com 55 e DDD)", name: "whatsapp", widget: "string" }
           - { label: "WhatsApp como aparece no site", name: "whatsappExibicao", widget: "string" }
+          - { label: "CNPJ", name: "cnpj", widget: "string", required: false }
           - { label: "E-mail", name: "email", widget: "string" }
           - { label: "Endereço", name: "endereco", widget: "string" }
           - { label: "Link do mapa", name: "mapa", widget: "string", required: false }

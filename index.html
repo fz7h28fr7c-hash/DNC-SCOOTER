@@ -290,7 +290,7 @@ const items = [
   C.instagram ? ['<a target="_blank" rel="noopener" href="' + esc(C.instagram) + '">Instagram</a>'] : null
 ].filter(Boolean);
 document.getElementById('ctList').innerHTML = items.join('');
-document.getElementById('copy').textContent = '© ' + new Date().getFullYear() + ' ' + (C.empresa || '') + ' · ' + (C.endereco || '');
+document.getElementById('copy').textContent = '© ' + new Date().getFullYear() + ' ' + (C.empresa || '') + (C.cnpj ? ' · CNPJ ' + C.cnpj : '') + ' · ' + (C.endereco || '');
 
 // Menu
 const dr = document.getElementById('drawer'), mb = document.getElementById('menuBtn');
