@@ -299,6 +299,20 @@
       "avista": 9990.0,
       "foto": "img/produtos/tank-1000w-preto.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "UTV Premium Adventure",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "24V",
+      "autonomia": "Até 80 minutos",
+      "velocidade": "10 km/h",
+      "capacidade": "Até 100 kg",
+      "outras": "",
+      "avista": 3790.0,
+      "foto": "img/produtos/utv-premium-adventure-laranja.webp",
+      "maxParcelas": null
     }
   ]
 }
