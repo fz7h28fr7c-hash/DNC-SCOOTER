@@ -313,6 +313,20 @@
       "avista": 3790.0,
       "foto": "img/produtos/utv-premium-adventure-laranja.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Lamborghini Mini",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "24V",
+      "autonomia": "Até 80 minutos",
+      "velocidade": "10 km/h",
+      "capacidade": "Até 60 kg",
+      "outras": "",
+      "avista": 2699.0,
+      "foto": "img/produtos/lamborghini-mini-cinza.webp",
+      "maxParcelas": null
     }
   ]
 }
