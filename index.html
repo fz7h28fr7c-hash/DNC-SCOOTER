@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DNC Scooters | Catálogo</title>
-<meta name="claude:search" content="Site catálogo da DNC Scooters, loja de scooters, motos, triciclos e bikes elétricas. O visitante filtra por categoria, vê foto, especificações, preço à vista e parcelado de cada modelo e fala com a loja pelo botão do WhatsApp. Visual preto, branco e verde com cabeçalho fixo, menu lateral e rodapé com contato.">
+<meta name="claude:search" content="Site catálogo da DNC Scooters, loja de scooters, triciclos e veículos elétricos infantis. O visitante filtra por categoria, vê foto, especificações e preço à vista de cada modelo, escolhe em quantas parcelas pagar no cartão e fala com a loja pelo botão do WhatsApp. Visual preto, branco e verde com cabeçalho fixo, menu lateral e rodapé com contato.">
 <meta name="description" content="Catálogo DNC Scooters: scooters, motos e bikes elétricas. Veja modelos, especificações e preços e fale com a gente pelo WhatsApp.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,8 +148,9 @@ button,input{font:inherit}
 .pr{margin-top:auto}
 .pr .av{font-size:13px;color:var(--mut)}
 .pr .v{font-size:30px;font-weight:900;font-style:italic;line-height:1.1;white-space:nowrap}
-.pr .pc{font-size:15px;color:var(--mut)}
-.pr .pc b{color:var(--ink);white-space:nowrap}
+.pr .pc{display:block;margin-top:10px;font-size:13px;color:var(--mut)}
+.pr select{display:block;width:100%;margin-top:4px;min-height:46px;padding:0 40px 0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%2362B946' stroke-width='3'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);font:600 16px Saira,system-ui,sans-serif;appearance:none;-webkit-appearance:none;cursor:pointer}
+.pr .tot{font-size:13px;color:var(--mut);margin-top:4px;min-height:1.4em}
 .card .wa{width:100%}
 .empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mut)}
 </style>
@@ -205,13 +206,19 @@ const P = (D.produtos || []).filter(p => p.ativo !== false).map(p => ({...p, spe
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl = n => Number(n).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const wa = msg => 'https://wa.me/' + String(C.whatsapp||'').replace(/\D/g,'') + '?text=' + encodeURIComponent(msg || C.mensagemPadrao || '');
+const TX = (C.taxas || []).map(t => ({n:+t.parcelas, t:+t.taxa || 0})).filter(t => t.n > 0).sort((a,b) => a.n - b.n);
+const total = (v, t) => C.modoTaxa === 'repasse' ? v / (1 - t/100) : v * (1 + t/100);
+const plano = (p, n) => { const r = TX.find(x => x.n === n); const tt = total(+p.avista, r ? r.t : 0); return {n, tot: tt, parc: tt / n, semJuros: !r || r.t === 0}; };
+const opcoes = p => TX.filter(x => !p.maxParcelas || x.n <= +p.maxParcelas).map(x => plano(p, x.n));
+const msgP = (p, pl) => 'Olá! Tenho interesse no modelo ' + p.nome + ' que vi no site da DNC Scooters.' + (pl ? (pl.n === 1 ? ' Pagamento: 1x de ' + brl(pl.tot) + '.' : ' Pagamento: ' + pl.n + 'x de ' + brl(pl.parc) + (pl.semJuros ? ' sem juros' : '') + ' (total ' + brl(pl.tot) + ').') : '');
+const totTxt = pl => pl.n === 1 ? '' : 'Total parcelado: ' + brl(pl.tot);
 const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
 
 document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(); a.target = '_blank'; a.rel = 'noopener'; });
 
 // Categorias
 const cats = ['Todos', ...new Set(P.map(p => p.categoria).filter(Boolean))];
-let cat = 'Todos', q = '';
+let cat = 'Todos', q = '', vis = [];
 const chips = document.getElementById('chips');
 chips.innerHTML = cats.map(c => '<button class="chip" aria-pressed="' + (c==='Todos') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('');
 document.getElementById('menuCats').innerHTML = cats.slice(1).map(c => '<a class="l" href="#catalogo" data-close data-c="' + esc(c) + '" style="padding-left:28px;font-weight:500">' + esc(c) + '</a>').join('');
@@ -220,24 +227,35 @@ function setCat(c){ cat = c; chips.querySelectorAll('.chip').forEach(b => b.setA
 chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setCat(b.dataset.c); });
 document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
 
-function card(p){
+function card(p, i){
   const specs = Object.entries(p.specs || {}).map(([k,v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('');
   const foto = p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nome) + '" loading="lazy">' : '<svg role="img" aria-label="' + esc(p.nome) + '"><use href="#scooter"/></svg>';
-  const parc = (p.parcelas && p.valorParcela) ? '<div class="pc">ou <b>' + esc(p.parcelas) + 'x de ' + brl(p.valorParcela) + '</b></div>' : '';
-  const preco = (p.avista != null && p.avista !== '') ? '<div class="av">À vista</div><div class="v">' + brl(p.avista) + '</div>' + parc : '<div class="v" style="font-size:22px">Consulte o valor</div>';
+  const temPreco = p.avista != null && p.avista !== '';
+  const ops = temPreco ? opcoes(p) : [];
+  const pad = ops.length ? ops[ops.length - 1] : null;
+  const parc = ops.length > 1 ? '<label class="pc">Parcelar no cartão<select data-i="' + i + '" aria-label="Escolha o número de parcelas para ' + esc(p.nome) + '">'
+    + ops.map(o => '<option value="' + o.n + '"' + (o === pad ? ' selected' : '') + '>' + o.n + 'x de ' + brl(o.parc) + (o.semJuros && o.n > 1 ? ' sem juros' : '') + '</option>').join('')
+    + '</select></label><div class="tot">' + esc(totTxt(pad)) + '</div>' : '';
+  const preco = temPreco ? '<div class="av">À vista</div><div class="v">' + brl(p.avista) + '</div>' + parc : '<div class="v" style="font-size:22px">Consulte o valor</div>';
   return '<article class="card"><div class="ph">' + foto + (p.etiqueta ? '<span class="tag">' + esc(p.etiqueta) + '</span>' : '') + '</div>'
     + '<div class="bd"><div><div class="ct">' + esc(p.categoria) + '</div><h3>' + esc(p.nome) + '</h3></div>'
     + (specs ? '<dl class="sp">' + specs + '</dl>' : '')
     + (p.outras ? '<div class="ct" style="font-weight:500">' + esc(p.outras) + '</div>' : '')
     + '<div class="pr">' + preco + '</div>'
-    + '<a class="wa" target="_blank" rel="noopener" href="' + esc(wa('Olá! Tenho interesse no modelo ' + p.nome + ' que vi no site da DNC Scooters.')) + '">' + icon('i-wa') + 'Quero este no WhatsApp</a></div></article>';
+    + '<a class="wa" target="_blank" rel="noopener" href="' + esc(wa(msgP(p, ops.length > 1 ? pad : null))) + '">' + icon('i-wa') + 'Quero este no WhatsApp</a></div></article>';
 }
 function render(){
-  const list = P.filter(p => (cat === 'Todos' || p.categoria === cat) && (!q || (p.nome + ' ' + p.categoria).toLowerCase().includes(q)));
+  const list = vis = P.filter(p => (cat === 'Todos' || p.categoria === cat) && (!q || (p.nome + ' ' + p.categoria).toLowerCase().includes(q)));
   document.getElementById('grid').innerHTML = list.length ? list.map(card).join('') : '<p class="empty">Nenhum modelo encontrado. Fale com a gente no WhatsApp que ajudamos a achar o ideal.</p>';
   document.getElementById('cnt').textContent = list.length + (list.length === 1 ? ' modelo' : ' modelos');
 }
 render();
+document.getElementById('grid').addEventListener('change', e => {
+  const sel = e.target.closest('select[data-i]'); if (!sel) return;
+  const p = vis[+sel.dataset.i], pl = plano(p, +sel.value), c = sel.closest('.card');
+  c.querySelector('.tot').textContent = totTxt(pl);
+  c.querySelector('a.wa').href = wa(msgP(p, pl));
+});
 document.getElementById('aviso').hidden = !C.avisoExemplo;
 
 // Contato

@@ -42,8 +42,7 @@ collections:
               - { label: "Bateria", name: "bateria", widget: "string", required: false }
               - { label: "Outras informações", name: "outras", widget: "string", required: false, hint: "Opcional. Ex.: Freio a disco, Ré, Alarme" }
               - { label: "Preço à vista (R$)", name: "avista", widget: "number", value_type: "float", required: false, hint: "Vazio = mostra 'Consulte o valor'" }
-              - { label: "Número de parcelas", name: "parcelas", widget: "number", value_type: "int", required: false }
-              - { label: "Valor de cada parcela (R$)", name: "valorParcela", widget: "number", value_type: "float", required: false }
+              - { label: "Máximo de parcelas (opcional)", name: "maxParcelas", widget: "number", value_type: "int", required: false, hint: "Vazio = usa todas as parcelas da tabela de taxas. Ex.: 6 limita este produto a 6x." }
 
       - label: "Contato e configurações"
         name: "config"
@@ -58,4 +57,19 @@ collections:
           - { label: "Horário de atendimento", name: "horario", widget: "string", required: false }
           - { label: "Instagram (link)", name: "instagram", widget: "string", required: false }
           - { label: "Mensagem padrão do WhatsApp", name: "mensagemPadrao", widget: "text" }
+          - label: "Como aplicar a taxa"
+            name: "modoTaxa"
+            widget: "select"
+            default: "acrescimo"
+            options:
+              - { label: "Acréscimo: total = à vista × (1 + taxa)", value: "acrescimo" }
+              - { label: "Repasse da maquininha: total = à vista ÷ (1 − taxa)", value: "repasse" }
+          - label: "Taxas de parcelamento"
+            name: "taxas"
+            widget: "list"
+            summary: "{{fields.parcelas}}x · {{fields.taxa}}%"
+            hint: "Uma linha por opção de parcela. Taxa 0 = sem juros."
+            fields:
+              - { label: "Parcelas", name: "parcelas", widget: "number", value_type: "int" }
+              - { label: "Taxa (%)", name: "taxa", widget: "number", value_type: "float", default: 0 }
           - { label: "Mostrar aviso de 'produtos de exemplo'", name: "avisoExemplo", widget: "boolean", default: false }
