@@ -355,6 +355,20 @@
       "avista": 1250.0,
       "foto": "img/produtos/jeep-zippy-bege.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Mini Caminhão Scania",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "24V",
+      "autonomia": "Até 80 minutos",
+      "velocidade": "10 km/h",
+      "capacidade": "Até 60 kg",
+      "outras": "",
+      "avista": 3590.0,
+      "foto": "img/produtos/mini-caminhao-scania-branco.webp",
+      "maxParcelas": null
     }
   ]
 }
