@@ -1,0 +1,61 @@
+# Painel de edição do site (Decap CMS) — acesse seusite.com/admin
+backend:
+  name: github
+  repo: fz7h28fr7c-hash/DNC-SCOOTER
+  branch: main
+  commit_messages:
+    update: "Painel: atualiza {{slug}}"
+    uploadMedia: "Painel: envia foto {{path}}"
+
+locale: "pt"
+site_url: "/"
+logo_url: "/img/logo.png"
+
+media_folder: "img/produtos"
+public_folder: "/img/produtos"
+
+collections:
+  - name: "site"
+    label: "Site"
+    editor:
+      preview: false
+    files:
+      - label: "Produtos do catálogo"
+        name: "produtos"
+        file: "data/produtos.json"
+        fields:
+          - label: "Produtos"
+            name: "produtos"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.nome}} · {{fields.categoria}} · R$ {{fields.avista}}"
+            label_singular: "produto"
+            fields:
+              - { label: "Mostrar no site", name: "ativo", widget: "boolean", default: true }
+              - { label: "Nome do modelo", name: "nome", widget: "string" }
+              - { label: "Categoria", name: "categoria", widget: "string", hint: "Ex.: Scooters, Motos, Triciclos, Bikes. Escreva sempre igual para agrupar." }
+              - { label: "Foto", name: "foto", widget: "image", required: false, hint: "Foto horizontal (4:3), JPG ou WEBP, até ~300 KB." }
+              - { label: "Etiqueta", name: "etiqueta", widget: "string", required: false, hint: "Ex.: Mais vendida, Lançamento, Pronta entrega. Deixe vazio para não mostrar." }
+              - { label: "Motor", name: "motor", widget: "string", required: false }
+              - { label: "Autonomia", name: "autonomia", widget: "string", required: false }
+              - { label: "Velocidade máxima", name: "velocidade", widget: "string", required: false }
+              - { label: "Bateria", name: "bateria", widget: "string", required: false }
+              - { label: "Outras informações", name: "outras", widget: "string", required: false, hint: "Opcional. Ex.: Freio a disco, Ré, Alarme" }
+              - { label: "Preço à vista (R$)", name: "avista", widget: "number", value_type: "float", required: false, hint: "Vazio = mostra 'Consulte o valor'" }
+              - { label: "Número de parcelas", name: "parcelas", widget: "number", value_type: "int", required: false }
+              - { label: "Valor de cada parcela (R$)", name: "valorParcela", widget: "number", value_type: "float", required: false }
+
+      - label: "Contato e configurações"
+        name: "config"
+        file: "data/config.json"
+        fields:
+          - { label: "Nome da empresa", name: "empresa", widget: "string" }
+          - { label: "WhatsApp (só números, com 55 e DDD)", name: "whatsapp", widget: "string" }
+          - { label: "WhatsApp como aparece no site", name: "whatsappExibicao", widget: "string" }
+          - { label: "E-mail", name: "email", widget: "string" }
+          - { label: "Endereço", name: "endereco", widget: "string" }
+          - { label: "Link do mapa", name: "mapa", widget: "string", required: false }
+          - { label: "Horário de atendimento", name: "horario", widget: "string", required: false }
+          - { label: "Instagram (link)", name: "instagram", widget: "string", required: false }
+          - { label: "Mensagem padrão do WhatsApp", name: "mensagemPadrao", widget: "text" }
+          - { label: "Mostrar aviso de 'produtos de exemplo'", name: "avisoExemplo", widget: "boolean", default: false }

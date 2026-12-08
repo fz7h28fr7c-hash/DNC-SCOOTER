@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNC Scooters | Catálogo</title>
+<meta name="claude:search" content="Site catálogo da DNC Scooters, loja de scooters, motos, triciclos e bikes elétricas. O visitante filtra por categoria, vê foto, especificações, preço à vista e parcelado de cada modelo e fala com a loja pelo botão do WhatsApp. Visual preto, branco e verde com cabeçalho fixo, menu lateral e rodapé com contato.">
+<meta name="description" content="Catálogo DNC Scooters: scooters, motos e bikes elétricas. Veja modelos, especificações e preços e fale com a gente pelo WhatsApp.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,500;0,600;0,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loja de rua com energia, direta, preço na cara.
+   IDEA: vitrine/catálogo impresso de concessionária, o raio da logo como assinatura.
+   PICTURE: faixa preta com raios verdes; cada card tem o veículo grande.
+   COLOUR+TYPE: verde da logo #62B946, preto, branco. Saira itálico pesado como a logo.
+   LAYOUT: cabeçalho fino fixo, faixa de título + filtros, grade de cards, contato, rodapé. */
+:root{color-scheme:light dark;
+ --g:#62B946;--gd:#4a9a33;--gl:light-dark(#eaf6e5,#16240f);
+ --bg:light-dark(#f4f5f2,#0b0c0a);--card:light-dark(#ffffff,#151713);--ink:light-dark(#0d0f0c,#f2f4ef);
+ --mut:light-dark(#5b6157,#a3aa9c);--line:light-dark(#e2e5de,#262a23);--hd:light-dark(rgba(255,255,255,.92),rgba(11,12,10,.9))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.h{font-style:italic;font-weight:900;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--g);color:#0b0c0a;font-weight:700;text-decoration:none;border-radius:10px;min-height:46px;padding:0 18px;transition:background .15s,transform .15s}
+.wa:hover{background:#74c958;transform:translateY(-1px)}
+.wa svg{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="scooter" viewBox="0 0 320 200">
+  <ellipse cx="160" cy="182" rx="130" ry="8" fill="#000" opacity=".12"/>
+  <path d="M96 150h120l18-44c3-8-2-14-10-14h-44l-20 34H108c-14 0-24 10-24 24Z" fill="#62B946"/>
+  <path d="M120 92h52l-10 22h-48c-6 0-9-6-6-11l4-6c2-3 5-5 8-5Z" fill="#0d0f0c"/>
+  <path d="M216 150l26-104" stroke="#0d0f0c" stroke-width="9" stroke-linecap="round"/>
+  <path d="M228 46h26" stroke="#0d0f0c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M238 66l18-8" stroke="#62B946" stroke-width="7" stroke-linecap="round"/>
+  <path d="M98 128h30" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  <circle cx="82" cy="152" r="28" fill="#0d0f0c"/><circle cx="82" cy="152" r="12" fill="#8a9185"/><circle cx="82" cy="152" r="4" fill="#0d0f0c"/>
+  <circle cx="240" cy="152" r="28" fill="#0d0f0c"/><circle cx="240" cy="152" r="12" fill="#8a9185"/><circle cx="240" cy="152" r="4" fill="#0d0f0c"/>
+  <path d="M176 60l-14 22h12l-8 18 20-26h-12l8-14Z" fill="#62B946" opacity=".9"/>
+ </symbol>
+</svg>
+
+<!-- ============ CABEÇALHO ============ -->
+<style>
+.top{position:sticky;top:0;z-index:40;background:var(--hd);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.top img{height:34px;width:auto;display:block}
+.top-r{display:flex;align-items:center;gap:8px}
+.ib{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.ib svg{width:20px;height:20px}
+.ib.g{background:var(--g);border-color:var(--g);color:#0b0c0a}
+.burger span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.drawer{position:fixed;inset:0;z-index:60;visibility:hidden}
+.drawer.on{visibility:visible}
+.drawer .sh{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .2s}
+.drawer.on .sh{opacity:1}
+.drawer nav{position:absolute;top:0;right:0;height:100%;width:min(320px,86vw);background:var(--card);padding:18px 20px;display:flex;flex-direction:column;gap:4px;transform:translateX(100%);transition:transform .25s ease}
+.drawer.on nav{transform:none}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.drawer .dh img{height:34px}
+.drawer nav a.l{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:18px}
+.drawer nav a.l:hover{background:var(--gl)}
+.drawer .wa{margin-top:auto}
+.x{font-size:26px;line-height:1}
+</style>
+<header class="top">
+ <div class="wrap">
+  <a href="#inicio" aria-label="DNC Scooters, início"><img src="img/logo.png" alt="DNC Scooter"></a>
+  <div class="top-r">
+   <a class="ib g js-wa" href="#" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+   <button class="ib burger" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </div>
+ </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+ <div class="sh" data-close></div>
+ <nav aria-label="Menu">
+  <div class="dh"><img src="img/logo.png" alt="DNC Scooter"><button class="ib x" data-close aria-label="Fechar menu">×</button></div>
+  <a class="l" href="#catalogo" data-close>Catálogo</a>
+  <div id="menuCats"></div>
+  <a class="l" href="#contato" data-close>Contato</a>
+  <a class="wa js-wa" href="#"><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+ </nav>
+</div>
+
+<!-- ============ FAIXA DE TÍTULO ============ -->
+<style>
+.hero{position:relative;background:#0b0c0a;color:#fff;overflow:hidden}
+.hero .bolt{position:absolute;right:-40px;top:-30px;height:150%;width:auto;opacity:.95;pointer-events:none}
+.hero .wrap{position:relative;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(36px,6.4vw,64px);max-width:11ch}
+.hero h1 em{color:var(--g)}
+.hero p{color:#c9cec4;max-width:52ch;margin:14px 0 24px;font-size:17px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #3a3f36;background:transparent;color:#fff;cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#0b0c0a}
+.search{flex:1 1 220px;max-width:320px;margin-left:auto;min-height:42px;border-radius:999px;border:1px solid #3a3f36;background:#151713;color:#fff;padding:0 16px;font-size:16px}
+.search::placeholder{color:#8a9185}
+@media(max-width:600px){.search{margin-left:0;max-width:none;order:-1;flex-basis:100%}.hero .bolt{opacity:.35}}
+</style>
+<section class="hero" id="inicio">
+ <svg class="bolt" viewBox="0 0 400 600" aria-hidden="true"><path d="M300 0 90 300h110L70 600l290-360H240L340 0Z" fill="#62B946" opacity=".16"/><path d="M330 40 180 270h80L150 520l200-250h-80l60-230Z" fill="#62B946" opacity=".9"/></svg>
+ <div class="wrap">
+  <h1 class="h">Mobilidade elétrica com <em>a energia</em> da DNC</h1>
+  <p>Escolha seu modelo, confira as especificações e os preços e fale direto com a gente pelo WhatsApp.</p>
+  <div class="tools" role="group" aria-label="Filtrar por categoria">
+   <div id="chips" class="tools"></div>
+   <input class="search" id="q" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo">
+  </div>
+ </div>
+</section>
+
+<!-- ============ CATÁLOGO ============ -->
+<style>
+.cat{padding:clamp(28px,4vw,56px) 0}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.cat-h h2{font-size:clamp(28px,4vw,40px)}
+.cnt{color:var(--mut)}
+.aviso{font-size:13px;color:var(--mut);margin:-8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.ph{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,var(--gl),var(--card) 70%);display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{width:82%;height:auto}
+.tag{position:absolute;top:12px;left:12px;background:#0b0c0a;color:var(--g);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+.bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ct{font-size:13px;color:var(--mut);font-weight:600}
+.bd h3{font-size:22px;margin:0;line-height:1.15;font-style:italic;font-weight:800}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0;font-size:14px}
+.sp div{border-top:1px solid var(--line);padding-top:6px}
+.sp dt{color:var(--mut);font-size:13px}
+.sp dd{margin:0;font-weight:600;white-space:nowrap}
+.pr{margin-top:auto}
+.pr .av{font-size:13px;color:var(--mut)}
+.pr .v{font-size:30px;font-weight:900;font-style:italic;line-height:1.1;white-space:nowrap}
+.pr .pc{font-size:15px;color:var(--mut)}
+.pr .pc b{color:var(--ink);white-space:nowrap}
+.card .wa{width:100%}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mut)}
+</style>
+<main class="cat" id="catalogo">
+ <div class="wrap">
+  <div class="cat-h"><h2 class="h">Catálogo</h2><span class="cnt" id="cnt"></span></div>
+  <p class="aviso" id="aviso" hidden>Produtos, fotos e preços de exemplo. Troque pelos reais no painel /admin.</p>
+  <div class="grid" id="grid" aria-live="polite"></div>
+ </div>
+</main>
+
+<!-- ============ CONTATO ============ -->
+<style>
+.ct-band{background:var(--g);color:#0b0c0a}
+.ct-band .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding-top:clamp(32px,5vw,60px);padding-bottom:clamp(32px,5vw,60px);align-items:center}
+.ct-band h2{font-size:clamp(30px,4.6vw,48px)}
+.ct-band p{margin:10px 0 0;font-size:17px;max-width:44ch}
+.ct-list{display:grid;gap:10px}
+.ct-list a,.ct-list div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.9);color:#0b0c0a;border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:600;min-height:52px;overflow-wrap:anywhere}
+.ct-list svg{width:22px;height:22px;flex:none;color:var(--gd)}
+.ct-list a.big{background:#0b0c0a;color:#fff;font-size:18px}
+.ct-list a.big svg{color:var(--g)}
+@media(max-width:760px){.ct-band .wrap{grid-template-columns:1fr}}
+</style>
+<section class="ct-band" id="contato">
+ <div class="wrap">
+  <div><h2 class="h">Gostou de algum modelo?</h2><p>Chame no WhatsApp: tiramos dúvidas, passamos condições de pagamento e combinamos a entrega.</p></div>
+  <div class="ct-list" id="ctList"></div>
+ </div>
+</section>
+
+<!-- ============ RODAPÉ ============ -->
+<style>
+footer{background:#0b0c0a;color:#c9cec4;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px}
+footer img{height:40px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--g);color:#0b0c0a;display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.45)}
+.fab svg{width:30px;height:30px}
+</style>
+<footer>
+ <div class="wrap">
+  <img src="img/logo.png" alt="DNC Scooter">
+  <span id="copy"></span>
+ </div>
+</footer>
+<a class="fab js-wa" href="#" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+(async () => {
+const get = async u => { try { const r = await fetch(u, {cache:'no-cache'}); return r.ok ? await r.json() : {}; } catch(e) { return {}; } };
+const [C, D] = await Promise.all([get('data/config.json'), get('data/produtos.json')]);
+const P = (D.produtos || []).filter(p => p.ativo !== false).map(p => ({...p, specs: Object.fromEntries([['Motor',p.motor],['Autonomia',p.autonomia],['Velocidade',p.velocidade],['Bateria',p.bateria]].filter(x => x[1]))}));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n => Number(n).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+const wa = msg => 'https://wa.me/' + String(C.whatsapp||'').replace(/\D/g,'') + '?text=' + encodeURIComponent(msg || C.mensagemPadrao || '');
+const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
+
+document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(); a.target = '_blank'; a.rel = 'noopener'; });
+
+// Categorias
+const cats = ['Todos', ...new Set(P.map(p => p.categoria).filter(Boolean))];
+let cat = 'Todos', q = '';
+const chips = document.getElementById('chips');
+chips.innerHTML = cats.map(c => '<button class="chip" aria-pressed="' + (c==='Todos') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('');
+document.getElementById('menuCats').innerHTML = cats.slice(1).map(c => '<a class="l" href="#catalogo" data-close data-c="' + esc(c) + '" style="padding-left:28px;font-weight:500">' + esc(c) + '</a>').join('');
+
+function setCat(c){ cat = c; chips.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c)); render(); }
+chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setCat(b.dataset.c); });
+document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+
+function card(p){
+  const specs = Object.entries(p.specs || {}).map(([k,v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('');
+  const foto = p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nome) + '" loading="lazy">' : '<svg role="img" aria-label="' + esc(p.nome) + '"><use href="#scooter"/></svg>';
+  const parc = (p.parcelas && p.valorParcela) ? '<div class="pc">ou <b>' + esc(p.parcelas) + 'x de ' + brl(p.valorParcela) + '</b></div>' : '';
+  const preco = (p.avista != null && p.avista !== '') ? '<div class="av">À vista</div><div class="v">' + brl(p.avista) + '</div>' + parc : '<div class="v" style="font-size:22px">Consulte o valor</div>';
+  return '<article class="card"><div class="ph">' + foto + (p.etiqueta ? '<span class="tag">' + esc(p.etiqueta) + '</span>' : '') + '</div>'
+    + '<div class="bd"><div><div class="ct">' + esc(p.categoria) + '</div><h3>' + esc(p.nome) + '</h3></div>'
+    + (specs ? '<dl class="sp">' + specs + '</dl>' : '')
+    + (p.outras ? '<div class="ct" style="font-weight:500">' + esc(p.outras) + '</div>' : '')
+    + '<div class="pr">' + preco + '</div>'
+    + '<a class="wa" target="_blank" rel="noopener" href="' + esc(wa('Olá! Tenho interesse no modelo ' + p.nome + ' que vi no site da DNC Scooters.')) + '">' + icon('i-wa') + 'Quero este no WhatsApp</a></div></article>';
+}
+function render(){
+  const list = P.filter(p => (cat === 'Todos' || p.categoria === cat) && (!q || (p.nome + ' ' + p.categoria).toLowerCase().includes(q)));
+  document.getElementById('grid').innerHTML = list.length ? list.map(card).join('') : '<p class="empty">Nenhum modelo encontrado. Fale com a gente no WhatsApp que ajudamos a achar o ideal.</p>';
+  document.getElementById('cnt').textContent = list.length + (list.length === 1 ? ' modelo' : ' modelos');
+}
+render();
+document.getElementById('aviso').hidden = !C.avisoExemplo;
+
+// Contato
+const items = [
+  ['<a class="big js-wa2" target="_blank" rel="noopener" href="' + esc(wa()) + '">' + icon('i-wa') + esc(C.whatsappExibicao || C.whatsapp) + '</a>'],
+  C.email ? ['<a href="mailto:' + esc(C.email) + '">' + icon('i-mail') + esc(C.email) + '</a>'] : null,
+  C.endereco ? ['<a target="_blank" rel="noopener" href="' + esc(C.mapa || '#') + '">' + icon('i-pin') + esc(C.endereco) + '</a>'] : null,
+  C.horario ? ['<div>' + esc(C.horario) + '</div>'] : null,
+  C.instagram ? ['<a target="_blank" rel="noopener" href="' + esc(C.instagram) + '">Instagram</a>'] : null
+].filter(Boolean);
+document.getElementById('ctList').innerHTML = items.join('');
+document.getElementById('copy').textContent = '© ' + new Date().getFullYear() + ' ' + (C.empresa || '') + ' · ' + (C.endereco || '');
+
+// Menu
+const dr = document.getElementById('drawer'), mb = document.getElementById('menuBtn');
+const openM = o => { dr.classList.toggle('on', o); dr.setAttribute('aria-hidden', !o); mb.setAttribute('aria-expanded', o); };
+mb.addEventListener('click', () => openM(true));
+dr.addEventListener('click', e => { const t = e.target.closest('[data-close]'); if (!t) return; if (t.dataset.c) setCat(t.dataset.c); openM(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openM(false); });
+})();
+</script>
+</body>
+</html>

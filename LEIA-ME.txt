@@ -1,0 +1,10 @@
+SITE DNC SCOOTERS
+
+ESTRUTURA
+- index.html          -> a pagina
+- data/produtos.json  -> produtos (editados pelo painel)
+- data/config.json    -> WhatsApp, e-mail, endereco (editados pelo painel)
+- img/produtos/       -> fotos enviadas pelo painel
+- admin/              -> painel de edicao (Decap CMS): seusite.com/admin
+
+O painel salva no GitHub e a Netlify republica o site sozinha (~1 min).
