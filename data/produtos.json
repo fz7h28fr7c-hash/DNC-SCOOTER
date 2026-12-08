@@ -397,6 +397,20 @@
       "avista": 1490.0,
       "foto": "img/produtos/triciclo-drift-estampas.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Mini Moto",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "150W",
+      "autonomia": "Até 80 minutos",
+      "velocidade": "15 km/h",
+      "capacidade": "Até 100 kg",
+      "outras": "",
+      "avista": 2490.0,
+      "foto": "img/produtos/mini-moto-flamejante.webp",
+      "maxParcelas": null
     }
   ]
 }
