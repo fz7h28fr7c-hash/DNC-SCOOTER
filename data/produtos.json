@@ -341,6 +341,20 @@
       "avista": 1390.0,
       "foto": "img/produtos/mini-utv-quadri-amarelo.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Jeep Zippy",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "24V",
+      "autonomia": "Até 80 minutos",
+      "velocidade": "10 km/h",
+      "capacidade": "Até 60 kg",
+      "outras": "",
+      "avista": 1250.0,
+      "foto": "img/produtos/jeep-zippy-bege.webp",
+      "maxParcelas": null
     }
   ]
 }
