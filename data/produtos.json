@@ -327,6 +327,20 @@
       "avista": 2699.0,
       "foto": "img/produtos/lamborghini-mini-cinza.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Mini UTV Quadri",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "24V",
+      "autonomia": "Até 80 minutos",
+      "velocidade": "10 km/h",
+      "capacidade": "Até 60 kg",
+      "outras": "",
+      "avista": 1390.0,
+      "foto": "img/produtos/mini-utv-quadri-amarelo.webp",
+      "maxParcelas": null
     }
   ]
 }
