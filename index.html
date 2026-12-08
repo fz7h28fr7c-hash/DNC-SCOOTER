@@ -145,6 +145,10 @@ button,input{font:inherit}
 .sp div{border-top:1px solid var(--line);padding-top:6px}
 .sp dt{color:var(--mut);font-size:13px}
 .sp dd{margin:0;font-weight:600;white-space:nowrap}
+.cores{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.cores .cl{color:var(--mut)}.cores b{font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer;background:var(--c,#888);box-shadow:inset 0 0 0 2px var(--card)}
+.sw[aria-pressed=true]{border-color:var(--g)}
 .pr{margin-top:auto}
 .pr .av{font-size:13px;color:var(--mut)}
 .pr .v{font-size:30px;font-weight:900;font-style:italic;line-height:1.1;white-space:nowrap}
@@ -202,7 +206,7 @@ footer img{height:40px}
 (async () => {
 const get = async u => { try { const r = await fetch(u, {cache:'no-cache'}); return r.ok ? await r.json() : {}; } catch(e) { return {}; } };
 const [C, D] = await Promise.all([get('data/config.json'), get('data/produtos.json')]);
-const P = (D.produtos || []).filter(p => p.ativo !== false).map(p => ({...p, specs: Object.fromEntries([['Motor',p.motor],['Autonomia',p.autonomia],['Velocidade',p.velocidade],['Bateria',p.bateria]].filter(x => x[1]))}));
+const P = (D.produtos || []).filter(p => p.ativo !== false).map(p => ({...p, specs: Object.fromEntries([['Motor',p.motor],['Autonomia',p.autonomia],['Velocidade',p.velocidade],['Capacidade',p.capacidade]].filter(x => x[1]))}));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl = n => Number(n).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const wa = msg => 'https://wa.me/' + String(C.whatsapp||'').replace(/\D/g,'') + '?text=' + encodeURIComponent(msg || C.mensagemPadrao || '');
@@ -214,7 +218,7 @@ const total = (v, t, n) => { if (C.modoTaxa === 'coeficiente') return v * t; con
   return v * (1 + i); };
 const plano = (p, n) => { const r = TX.find(x => x.n === n); const tt = total(+p.avista, r ? r.t : 0, n); return {n, tot: tt, parc: tt / n, semJuros: !r || (C.modoTaxa === 'coeficiente' ? r.t <= 1 : r.t === 0)}; };
 const opcoes = p => TX.filter(x => !p.maxParcelas || x.n <= +p.maxParcelas).map(x => plano(p, x.n));
-const msgP = (p, pl) => 'Olá! Tenho interesse no modelo ' + p.nome + ' que vi no site da DNC Scooters.' + (pl ? (pl.n === 1 ? ' Pagamento: 1x de ' + brl(pl.tot) + '.' : ' Pagamento: ' + pl.n + 'x de ' + brl(pl.parc) + (pl.semJuros ? ' sem juros' : '') + ' (total ' + brl(pl.tot) + ').') : '');
+const msgP = (p, pl, cor) => 'Olá! Tenho interesse no modelo ' + p.nome + (cor ? ' na cor ' + cor : '') + ' que vi no site da DNC Scooters.' + (pl ? (pl.n === 1 ? ' Pagamento: 1x de ' + brl(pl.tot) + '.' : ' Pagamento: ' + pl.n + 'x de ' + brl(pl.parc) + (pl.semJuros ? ' sem juros' : '') + ' (total ' + brl(pl.tot) + ').') : '');
 const totTxt = pl => pl.n === 1 ? '' : 'Total parcelado: ' + brl(pl.tot);
 const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
 
@@ -233,7 +237,9 @@ document.getElementById('q').addEventListener('input', e => { q = e.target.value
 
 function card(p, i){
   const specs = Object.entries(p.specs || {}).map(([k,v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('');
-  const foto = p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nome) + '" loading="lazy">' : '<svg role="img" aria-label="' + esc(p.nome) + '"><use href="#scooter"/></svg>';
+  const cores = (p.cores || []).filter(c => c && c.nome);
+  const c0 = cores[0], f0 = (c0 && c0.foto) || p.foto;
+  const foto = f0 ? '<img src="' + esc(f0) + '" alt="' + esc(p.nome + (c0 ? ' ' + c0.nome : '')) + '" loading="lazy">' : '<svg role="img" aria-label="' + esc(p.nome) + '"><use href="#scooter"/></svg>';
   const temPreco = p.avista != null && p.avista !== '';
   const ops = temPreco ? opcoes(p) : [];
   const pad = ops.length ? ops[ops.length - 1] : null;
@@ -241,12 +247,13 @@ function card(p, i){
     + ops.map(o => '<option value="' + o.n + '"' + (o === pad ? ' selected' : '') + '>' + o.n + 'x de ' + brl(o.parc) + (o.semJuros && o.n > 1 ? ' sem juros' : '') + '</option>').join('')
     + '</select></label><div class="tot">' + esc(totTxt(pad)) + '</div>' + (C.avisoParcelas ? '<div class="tot">' + esc(C.avisoParcelas) + '</div>' : '') : '';
   const preco = temPreco ? '<div class="av">À vista</div><div class="v">' + brl(p.avista) + '</div>' + parc : '<div class="v" style="font-size:22px">Consulte o valor</div>';
-  return '<article class="card"><div class="ph">' + foto + (p.etiqueta ? '<span class="tag">' + esc(p.etiqueta) + '</span>' : '') + '</div>'
+  return '<article class="card" data-i="' + i + '"><div class="ph">' + foto + (p.etiqueta ? '<span class="tag">' + esc(p.etiqueta) + '</span>' : '') + '</div>'
     + '<div class="bd"><div><div class="ct">' + esc(p.categoria) + '</div><h3>' + esc(p.nome) + '</h3></div>'
+    + (cores.length ? '<div class="cores" role="group" aria-label="Cores"><span class="cl">Cor: <b>' + esc(c0.nome) + '</b></span>' + cores.map((c, k) => '<button class="sw" style="--c:' + esc(/^#[0-9a-f]{3,8}$/i.test(c.hex || '') ? c.hex : '#888') + '" aria-pressed="' + (k === 0) + '" data-k="' + k + '" aria-label="' + esc(c.nome) + '" title="' + esc(c.nome) + '"></button>').join('') + '</div>' : '')
     + (specs ? '<dl class="sp">' + specs + '</dl>' : '')
     + (p.outras ? '<div class="ct" style="font-weight:500">' + esc(p.outras) + '</div>' : '')
     + '<div class="pr">' + preco + '</div>'
-    + '<a class="wa" target="_blank" rel="noopener" href="' + esc(wa(msgP(p, ops.length ? pad : null))) + '">' + icon('i-wa') + 'Quero este no WhatsApp</a></div></article>';
+    + '<a class="wa" target="_blank" rel="noopener" href="' + esc(wa(msgP(p, ops.length ? pad : null, c0 && c0.nome))) + '">' + icon('i-wa') + 'Quero este no WhatsApp</a></div></article>';
 }
 function render(){
   const list = vis = P.filter(p => (cat === 'Todos' || p.categoria === cat) && (!q || (p.nome + ' ' + p.categoria).toLowerCase().includes(q)));
@@ -254,11 +261,23 @@ function render(){
   document.getElementById('cnt').textContent = list.length + (list.length === 1 ? ' modelo' : ' modelos');
 }
 render();
-document.getElementById('grid').addEventListener('change', e => {
-  const sel = e.target.closest('select[data-i]'); if (!sel) return;
-  const p = vis[+sel.dataset.i], pl = plano(p, +sel.value), c = sel.closest('.card');
-  c.querySelector('.tot').textContent = totTxt(pl);
-  c.querySelector('a.wa').href = wa(msgP(p, pl));
+const upd = c => {
+  const p = vis[+c.dataset.i], sel = c.querySelector('select'), sw = c.querySelector('.sw[aria-pressed=true]');
+  const cor = sw ? (p.cores || []).filter(x => x && x.nome)[+sw.dataset.k] : null;
+  const pl = sel ? plano(p, +sel.value) : null;
+  if (pl) c.querySelector('.tot').textContent = totTxt(pl);
+  c.querySelector('a.wa').href = wa(msgP(p, pl, cor && cor.nome));
+};
+const grid = document.getElementById('grid');
+grid.addEventListener('change', e => { const c = e.target.closest('.card'); if (c && e.target.matches('select')) upd(c); });
+grid.addEventListener('click', e => {
+  const b = e.target.closest('.sw'); if (!b) return;
+  const c = b.closest('.card'), p = vis[+c.dataset.i], cor = (p.cores || []).filter(x => x && x.nome)[+b.dataset.k];
+  c.querySelectorAll('.sw').forEach(x => x.setAttribute('aria-pressed', x === b));
+  c.querySelector('.cores b').textContent = cor.nome;
+  const img = c.querySelector('.ph img'), f = cor.foto || p.foto;
+  if (img && f) { img.src = f; img.alt = p.nome + ' ' + cor.nome; }
+  upd(c);
 });
 document.getElementById('aviso').hidden = !C.avisoExemplo;
 

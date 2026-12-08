@@ -12,7 +12,7 @@ site_url: "/"
 logo_url: "/img/logo.png"
 
 media_folder: "img/produtos"
-public_folder: "/img/produtos"
+public_folder: "img/produtos"
 
 collections:
   - name: "site"
@@ -34,12 +34,22 @@ collections:
               - { label: "Mostrar no site", name: "ativo", widget: "boolean", default: true }
               - { label: "Nome do modelo", name: "nome", widget: "string" }
               - { label: "Categoria", name: "categoria", widget: "string", hint: "Ex.: Scooters, Motos, Triciclos, Bikes. Escreva sempre igual para agrupar." }
-              - { label: "Foto", name: "foto", widget: "image", required: false, hint: "Foto horizontal (4:3), JPG ou WEBP, até ~300 KB." }
+              - { label: "Foto", name: "foto", widget: "image", required: false, hint: "Foto horizontal (4:3), JPG ou WEBP, até ~300 KB. Se o produto tiver cores, a foto de cada cor fica abaixo." }
+              - label: "Cores (opcional)"
+                name: "cores"
+                widget: "list"
+                required: false
+                summary: "{{fields.nome}}"
+                hint: "A primeira cor aparece primeiro no site."
+                fields:
+                  - { label: "Nome da cor", name: "nome", widget: "string" }
+                  - { label: "Cor da bolinha", name: "hex", widget: "color" }
+                  - { label: "Foto desta cor", name: "foto", widget: "image", required: false }
               - { label: "Etiqueta", name: "etiqueta", widget: "string", required: false, hint: "Ex.: Mais vendida, Lançamento, Pronta entrega. Deixe vazio para não mostrar." }
               - { label: "Motor", name: "motor", widget: "string", required: false }
               - { label: "Autonomia", name: "autonomia", widget: "string", required: false }
               - { label: "Velocidade máxima", name: "velocidade", widget: "string", required: false }
-              - { label: "Bateria", name: "bateria", widget: "string", required: false }
+              - { label: "Capacidade (peso máximo)", name: "capacidade", widget: "string", required: false, hint: "Ex.: Até 200 kg" }
               - { label: "Outras informações", name: "outras", widget: "string", required: false, hint: "Opcional. Ex.: Freio a disco, Ré, Alarme" }
               - { label: "Preço à vista (R$)", name: "avista", widget: "number", value_type: "float", required: false, hint: "Vazio = mostra 'Consulte o valor'" }
               - { label: "Máximo de parcelas (opcional)", name: "maxParcelas", widget: "number", value_type: "int", required: false, hint: "Vazio = usa todas as parcelas da tabela de taxas. Ex.: 6 limita este produto a 6x." }

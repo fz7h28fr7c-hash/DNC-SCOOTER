@@ -8,7 +8,7 @@
   "horario": "",
   "instagram": "",
   "mensagemPadrao": "Olá! Vim pelo site da DNC Scooters e gostaria de mais informações.",
-  "avisoExemplo": true,
+  "avisoExemplo": false,
   "modoTaxa": "coeficiente",
   "taxas": [
     {

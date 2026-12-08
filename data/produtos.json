@@ -1,87 +1,303 @@
 {
   "produtos": [
     {
-      "nome": "Scooter Urban 1000W",
+      "ativo": true,
+      "nome": "X-13 Carbono - 1000W",
+      "categoria": "Scooters",
+      "foto": "img/produtos/x-13-carbono-1000w.webp",
+      "etiqueta": "Mais vendida",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h (bloqueada)",
+      "outras": "Freio a disco, 3 velocidades, ré, alarme e som",
+      "avista": 7490.0,
+      "maxParcelas": null,
+      "capacidade": "Até 200 kg"
+    },
+    {
+      "ativo": true,
+      "nome": "X-Harley - 1000W",
+      "categoria": "Scooters",
+      "foto": "img/produtos/x-harley-1000w-preto.webp",
+      "cores": [
+        {
+          "nome": "Preto",
+          "hex": "#111111",
+          "foto": "img/produtos/x-harley-1000w-preto.webp"
+        },
+        {
+          "nome": "Marsala",
+          "hex": "#6d1020",
+          "foto": "img/produtos/x-harley-1000w-marsala.webp"
+        }
+      ],
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "28 km/h",
+      "capacidade": "Até 220 kg",
+      "outras": "Freio a disco, 3 velocidades e trava de guidão",
+      "avista": 7990.0,
+      "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "X-21 - 1000W",
+      "categoria": "Scooters",
+      "foto": "img/produtos/x-21-1000w-vermelho.webp",
+      "cores": [
+        {
+          "nome": "Vermelho",
+          "hex": "#d0141c",
+          "foto": "img/produtos/x-21-1000w-vermelho.webp"
+        },
+        {
+          "nome": "Laranja",
+          "hex": "#e8730c",
+          "foto": "img/produtos/x-21-1000w-laranja.webp"
+        },
+        {
+          "nome": "Preto",
+          "hex": "#111111",
+          "foto": "img/produtos/x-21-1000w-preto.webp"
+        }
+      ],
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 220 kg",
+      "outras": "Freio a disco, 3 velocidades, marcha ré, caixa de som Bluetooth e alarme",
+      "avista": 7990.0,
+      "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "M6 Maxx - 1000W",
+      "categoria": "Scooters",
+      "foto": "img/produtos/m6-maxx-1000w-preto.webp",
+      "cores": [
+        {
+          "nome": "Preto",
+          "hex": "#111111",
+          "foto": "img/produtos/m6-maxx-1000w-preto.webp"
+        },
+        {
+          "nome": "Grafite",
+          "hex": "#6b6e72",
+          "foto": "img/produtos/m6-maxx-1000w-grafite.webp"
+        },
+        {
+          "nome": "Branco",
+          "hex": "#f4f4f4",
+          "foto": "img/produtos/m6-maxx-1000w-branco.webp"
+        }
+      ],
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 220 kg",
+      "outras": "Freio a disco, 3 velocidades e alarme",
+      "avista": 9490.0,
+      "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "JE-2 - 1000W",
       "categoria": "Scooters",
       "etiqueta": "Mais vendida",
       "motor": "1000W",
-      "autonomia": "até 50 km",
+      "autonomia": "Até 50 km",
       "velocidade": "32 km/h",
-      "bateria": "60V 20Ah",
-      "avista": 7490.0,
-      "ativo": true,
-      "foto": "",
-      "outras": "",
-      "maxParcelas": null
+      "capacidade": "Até 180 kg",
+      "outras": "Freio a disco, 3 velocidades e alarme",
+      "avista": 6490.0,
+      "foto": "img/produtos/je-2-1000w-preto.webp",
+      "maxParcelas": null,
+      "cores": [
+        {
+          "nome": "Preto",
+          "hex": "#111111",
+          "foto": "img/produtos/je-2-1000w-preto.webp"
+        },
+        {
+          "nome": "Vermelho",
+          "hex": "#b5121b",
+          "foto": "img/produtos/je-2-1000w-vermelho.webp"
+        }
+      ]
     },
     {
-      "nome": "Scooter City 800W",
-      "categoria": "Scooters",
-      "etiqueta": "",
-      "motor": "800W",
-      "autonomia": "até 40 km",
-      "velocidade": "30 km/h",
-      "bateria": "48V 20Ah",
-      "avista": 5990.0,
       "ativo": true,
-      "foto": "",
-      "outras": "",
-      "maxParcelas": null
-    },
-    {
-      "nome": "Moto Elétrica Sport 2000W",
-      "categoria": "Motos",
-      "etiqueta": "Lançamento",
-      "motor": "2000W",
-      "autonomia": "até 70 km",
-      "velocidade": "50 km/h",
-      "bateria": "72V 30Ah",
-      "avista": 12990.0,
-      "ativo": true,
-      "foto": "",
-      "outras": "",
-      "maxParcelas": null
-    },
-    {
-      "nome": "Moto Elétrica Street 3000W",
-      "categoria": "Motos",
-      "etiqueta": "",
-      "motor": "3000W",
-      "autonomia": "até 80 km",
-      "velocidade": "60 km/h",
-      "bateria": "72V 40Ah",
-      "avista": 15990.0,
-      "ativo": true,
-      "foto": "",
-      "outras": "",
-      "maxParcelas": null
-    },
-    {
-      "nome": "Triciclo Elétrico Conforto",
-      "categoria": "Triciclos",
-      "etiqueta": "Pronta entrega",
+      "nome": "Retrô AGT1 - 1000W",
+      "categoria": "Retrô",
+      "etiqueta": "Novidade",
       "motor": "1000W",
-      "autonomia": "até 45 km",
-      "velocidade": "25 km/h",
-      "bateria": "60V 32Ah",
-      "avista": 9490.0,
-      "ativo": true,
-      "foto": "",
-      "outras": "",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 180 kg",
+      "outras": "Freio a disco, 3 velocidades e alarme",
+      "avista": 7990.0,
+      "foto": "img/produtos/retro-agt1-1000w-rosa.webp",
       "maxParcelas": null
     },
     {
-      "nome": "Bike Elétrica Trail 500W",
-      "categoria": "Bikes",
-      "etiqueta": "",
-      "motor": "500W",
-      "autonomia": "até 45 km",
-      "velocidade": "25 km/h",
-      "bateria": "48V 15Ah",
-      "avista": 4590.0,
       "ativo": true,
-      "foto": "",
-      "outras": "",
+      "nome": "Wan Li",
+      "categoria": "E-Bike",
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 180 kg",
+      "outras": "Freio a disco, 3 velocidades e alarme",
+      "avista": 7990.0,
+      "foto": "img/produtos/wan-li-branco.webp",
+      "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Triciclo MM3",
+      "categoria": "Triciclos",
+      "etiqueta": "Mais vendido",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 180 kg",
+      "outras": "Freio a disco, 3 velocidades, marcha ré, 3 lugares, baú e alarme",
+      "avista": 8590.0,
+      "foto": "img/produtos/triciclo-mm3-prata.webp",
+      "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "E-50 Bolin",
+      "categoria": "Scooters",
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 200 kg",
+      "outras": "Freio a disco, 3 velocidades, marcha ré, baú e alarme",
+      "avista": 8490.0,
+      "foto": "img/produtos/e-50-rolin-grafite.webp",
+      "maxParcelas": null,
+      "cores": [
+        {
+          "nome": "Grafite",
+          "hex": "#6b6e72",
+          "foto": "img/produtos/e-50-rolin-grafite.webp"
+        },
+        {
+          "nome": "Branco",
+          "hex": "#f4f4f4",
+          "foto": "img/produtos/e-50-rolin-branco.webp"
+        },
+        {
+          "nome": "Preto",
+          "hex": "#111111",
+          "foto": "img/produtos/e-50-rolin-preto.webp"
+        }
+      ]
+    },
+    {
+      "ativo": true,
+      "nome": "Forever",
+      "categoria": "Scooters",
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 200 kg",
+      "outras": "Freio a disco, 3 velocidades, marcha ré, baú e alarme",
+      "avista": 8490.0,
+      "foto": "img/produtos/forever-grafite.webp",
+      "maxParcelas": null,
+      "cores": [
+        {
+          "nome": "Grafite",
+          "hex": "#8a8d92",
+          "foto": "img/produtos/forever-grafite.webp"
+        },
+        {
+          "nome": "Preto",
+          "hex": "#111111",
+          "foto": "img/produtos/forever-preto.webp"
+        },
+        {
+          "nome": "Branco",
+          "hex": "#f4f4f4",
+          "foto": "img/produtos/forever-branco.webp"
+        }
+      ]
+    },
+    {
+      "ativo": true,
+      "nome": "AG10 - 1000W",
+      "categoria": "Scooters",
+      "foto": "img/produtos/ag10-1000w-branco.webp",
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 200 kg",
+      "outras": "Freio a disco, 3 velocidades, marcha ré e alarme",
+      "avista": 7990.0,
+      "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "JE9 Cargo - 1000W",
+      "categoria": "Scooters",
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 200 kg",
+      "outras": "Freio a disco, 3 velocidades e alarme",
+      "avista": 5990.0,
+      "foto": "img/produtos/je9-cargo-1000w-laranja.webp",
+      "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Dream",
+      "categoria": "Scooters",
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 180 kg",
+      "outras": "Freio a disco, 3 velocidades e alarme",
+      "avista": 7990.0,
+      "foto": "img/produtos/dream-preto.webp",
+      "maxParcelas": null,
+      "cores": [
+        {
+          "nome": "Preto",
+          "hex": "#111111",
+          "foto": "img/produtos/dream-preto.webp"
+        },
+        {
+          "nome": "Vermelho",
+          "hex": "#c8141c",
+          "foto": "img/produtos/dream-vermelho.webp"
+        }
+      ]
+    },
+    {
+      "ativo": true,
+      "nome": "Tank - 1000W",
+      "categoria": "Scooters",
+      "etiqueta": "Mais vendido",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 220 kg",
+      "outras": "Freio a disco, 3 velocidades, marcha ré e alarme",
+      "avista": 9990.0,
+      "foto": "img/produtos/tank-1000w-preto.webp",
       "maxParcelas": null
     }
   ]
