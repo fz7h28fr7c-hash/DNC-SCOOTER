@@ -383,6 +383,20 @@
       "avista": 1690.0,
       "foto": "img/produtos/carrinho-policial-branco.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Triciclo Drift",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "350W",
+      "autonomia": "Até 80 minutos",
+      "velocidade": "18 km/h",
+      "capacidade": "Até 100 kg",
+      "outras": "Estampas: teia vermelha, camuflado azul e floral rosa",
+      "avista": 1490.0,
+      "foto": "img/produtos/triciclo-drift-estampas.webp",
+      "maxParcelas": null
     }
   ]
 }
