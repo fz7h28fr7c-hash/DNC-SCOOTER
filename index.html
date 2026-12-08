@@ -102,7 +102,8 @@ button,input{font:inherit}
 .hero{position:relative;background:#0b0c0a;color:#fff;overflow:hidden}
 .hero .bolt{position:absolute;right:-40px;top:-30px;height:150%;width:auto;opacity:.95;pointer-events:none}
 .hero .wrap{position:relative;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(28px,4vw,48px)}
-.hero h1{font-size:clamp(36px,6.4vw,64px);max-width:11ch}
+.hero h1{font-size:clamp(26px,6.6vw,64px)}
+.hero h1 span{display:block;white-space:nowrap}
 .hero h1 em{color:var(--g)}
 .hero p{color:#c9cec4;max-width:52ch;margin:14px 0 24px;font-size:17px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -115,7 +116,7 @@ button,input{font:inherit}
 <section class="hero" id="inicio">
  <svg class="bolt" viewBox="0 0 400 600" aria-hidden="true"><path d="M300 0 90 300h110L70 600l290-360H240L340 0Z" fill="#62B946" opacity=".16"/><path d="M330 40 180 270h80L150 520l200-250h-80l60-230Z" fill="#62B946" opacity=".9"/></svg>
  <div class="wrap">
-  <h1 class="h">Mobilidade elétrica é com a <em>DNC</em></h1>
+  <h1 class="h"><span>Mobilidade elétrica</span> <span>é com a <em>DNC</em></span></h1>
   <p>Escolha seu modelo, confira as especificações e os preços e fale direto com a gente pelo WhatsApp.</p>
   <div class="tools" role="group" aria-label="Filtrar por categoria">
    <div id="chips" class="tools"></div>
