@@ -9,7 +9,7 @@
   "instagram": "",
   "mensagemPadrao": "Olá! Vim pelo site da DNC Scooters e gostaria de mais informações.",
   "avisoExemplo": true,
-  "modoTaxa": "mensal",
+  "modoTaxa": "coeficiente",
   "taxas": [
     {
       "parcelas": 2,
@@ -92,5 +92,87 @@
       "taxa": 0.5
     }
   ],
-  "avisoParcelas": "*Sujeito a alteração pela bandeira do cartão."
+  "avisoParcelas": "*Sujeito a alteração pela bandeira do cartão.",
+  "coeficientes": [
+    {
+      "parcelas": 2,
+      "coeficiente": 1.05556
+    },
+    {
+      "parcelas": 3,
+      "coeficiente": 1.064209
+    },
+    {
+      "parcelas": 4,
+      "coeficiente": 1.073002
+    },
+    {
+      "parcelas": 5,
+      "coeficiente": 1.081941
+    },
+    {
+      "parcelas": 6,
+      "coeficiente": 1.091031
+    },
+    {
+      "parcelas": 7,
+      "coeficiente": 1.091864
+    },
+    {
+      "parcelas": 8,
+      "coeficiente": 1.101122
+    },
+    {
+      "parcelas": 9,
+      "coeficiente": 1.110538
+    },
+    {
+      "parcelas": 10,
+      "coeficiente": 1.120116
+    },
+    {
+      "parcelas": 11,
+      "coeficiente": 1.129861
+    },
+    {
+      "parcelas": 12,
+      "coeficiente": 1.139777
+    },
+    {
+      "parcelas": 13,
+      "coeficiente": 1.149869
+    },
+    {
+      "parcelas": 14,
+      "coeficiente": 1.16014
+    },
+    {
+      "parcelas": 15,
+      "coeficiente": 1.170597
+    },
+    {
+      "parcelas": 16,
+      "coeficiente": 1.181245
+    },
+    {
+      "parcelas": 17,
+      "coeficiente": 1.192087
+    },
+    {
+      "parcelas": 18,
+      "coeficiente": 1.203131
+    },
+    {
+      "parcelas": 19,
+      "coeficiente": 1.214381
+    },
+    {
+      "parcelas": 20,
+      "coeficiente": 1.225844
+    },
+    {
+      "parcelas": 21,
+      "coeficiente": 1.23752603
+    }
+  ]
 }

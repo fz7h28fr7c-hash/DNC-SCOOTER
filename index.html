@@ -206,13 +206,13 @@ const P = (D.produtos || []).filter(p => p.ativo !== false).map(p => ({...p, spe
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl = n => Number(n).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const wa = msg => 'https://wa.me/' + String(C.whatsapp||'').replace(/\D/g,'') + '?text=' + encodeURIComponent(msg || C.mensagemPadrao || '');
-const TX = (C.taxas || []).map(t => ({n:+t.parcelas, t:+t.taxa || 0})).filter(t => t.n > 0).sort((a,b) => a.n - b.n);
-const total = (v, t, n) => { const i = t/100; if (!i) return v;
+const TX = (C.modoTaxa === 'coeficiente' ? (C.coeficientes || []).map(t => ({n:+t.parcelas, t:+t.coeficiente || 1})) : (C.taxas || []).map(t => ({n:+t.parcelas, t:+t.taxa || 0}))).filter(t => t.n > 0).sort((a,b) => a.n - b.n);
+const total = (v, t, n) => { if (C.modoTaxa === 'coeficiente') return v * t; const i = t/100; if (!i) return v;
   if (C.modoTaxa === 'mensal') return v * i / (1 - Math.pow(1 + i, -n)) * n;
   if (C.modoTaxa === 'simples') return v * (1 + i * n);
   if (C.modoTaxa === 'repasse') return v / (1 - i);
   return v * (1 + i); };
-const plano = (p, n) => { const r = TX.find(x => x.n === n); const tt = total(+p.avista, r ? r.t : 0, n); return {n, tot: tt, parc: tt / n, semJuros: !r || r.t === 0}; };
+const plano = (p, n) => { const r = TX.find(x => x.n === n); const tt = total(+p.avista, r ? r.t : 0, n); return {n, tot: tt, parc: tt / n, semJuros: !r || (C.modoTaxa === 'coeficiente' ? r.t <= 1 : r.t === 0)}; };
 const opcoes = p => TX.filter(x => !p.maxParcelas || x.n <= +p.maxParcelas).map(x => plano(p, x.n));
 const msgP = (p, pl) => 'Olá! Tenho interesse no modelo ' + p.nome + ' que vi no site da DNC Scooters.' + (pl ? (pl.n === 1 ? ' Pagamento: 1x de ' + brl(pl.tot) + '.' : ' Pagamento: ' + pl.n + 'x de ' + brl(pl.parc) + (pl.semJuros ? ' sem juros' : '') + ' (total ' + brl(pl.tot) + ').') : '');
 const totTxt = pl => pl.n === 1 ? '' : 'Total parcelado: ' + brl(pl.tot);

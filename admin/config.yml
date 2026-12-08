@@ -60,12 +60,21 @@ collections:
           - label: "Como aplicar a taxa"
             name: "modoTaxa"
             widget: "select"
-            default: "mensal"
+            default: "coeficiente"
             options:
+              - { label: "Coeficiente da maquininha: total = à vista × coeficiente (recomendado)", value: "coeficiente" }
               - { label: "Juros ao mês (tabela Price): parcela fixa com juros compostos", value: "mensal" }
               - { label: "Juros simples ao mês: total = à vista × (1 + taxa × parcelas)", value: "simples" }
               - { label: "Acréscimo: total = à vista × (1 + taxa)", value: "acrescimo" }
               - { label: "Repasse da maquininha: total = à vista ÷ (1 − taxa)", value: "repasse" }
+          - label: "Coeficientes da maquininha"
+            name: "coeficientes"
+            widget: "list"
+            summary: "{{fields.parcelas}}x · {{fields.coeficiente}}"
+            hint: "Coeficiente = valor que o cliente paga ÷ valor à vista, na simulação da maquininha (repassar taxas). Ex.: 9269,07 ÷ 7490 = 1,237526."
+            fields:
+              - { label: "Parcelas", name: "parcelas", widget: "number", value_type: "int" }
+              - { label: "Coeficiente", name: "coeficiente", widget: "number", value_type: "float" }
           - label: "Taxas de parcelamento"
             name: "taxas"
             widget: "list"
