@@ -223,6 +223,7 @@ const plano = (p, n) => { const r = TX.find(x => x.n === n); const tt = total(+p
 const opcoes = p => TX.filter(x => !p.maxParcelas || x.n <= +p.maxParcelas).map(x => plano(p, x.n));
 const msgP = (p, pl, cor) => 'Olá! Tenho interesse no modelo ' + p.nome + (cor ? ' na cor ' + cor : '') + ' que vi no site da DNC Scooters.' + (pl ? (pl.n === 1 ? ' Pagamento: 1x de ' + brl(pl.tot) + '.' : ' Pagamento: ' + pl.n + 'x de ' + brl(pl.parc) + (pl.semJuros ? ' sem juros' : '') + ' (total ' + brl(pl.tot) + ').') : '');
 const totTxt = pl => pl.n === 1 ? '' : 'Total parcelado: ' + brl(pl.tot);
+const slugify = t => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
 
 document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(); a.target = '_blank'; a.rel = 'noopener'; });
@@ -250,7 +251,7 @@ function card(p, i){
     + ops.map(o => '<option value="' + o.n + '"' + (o === pad ? ' selected' : '') + '>' + o.n + 'x de ' + brl(o.parc) + (o.semJuros && o.n > 1 ? ' sem juros' : '') + '</option>').join('')
     + '</select></label><div class="tot">' + esc(totTxt(pad)) + '</div>' + (C.avisoParcelas ? '<div class="tot">' + esc(C.avisoParcelas) + '</div>' : '') : '';
   const preco = temPreco ? '<div class="av">À vista</div><div class="v">' + brl(p.avista) + '</div>' + parc : '<div class="v" style="font-size:22px">Consulte o valor</div>';
-  return '<article class="card" data-i="' + i + '"><div class="ph">' + foto + (p.etiqueta ? '<span class="tag">' + esc(p.etiqueta) + '</span>' : '') + '</div>'
+  return '<article class="card" id="p-' + slugify(p.nome) + '" data-i="' + i + '"><div class="ph">' + foto + (p.etiqueta ? '<span class="tag">' + esc(p.etiqueta) + '</span>' : '') + '</div>'
     + '<div class="bd"><div><div class="ct">' + esc(p.categoria) + '</div><h3>' + esc(p.nome) + '</h3></div>'
     + (cores.length ? '<div class="cores" role="group" aria-label="Cores"><span class="cl">Cor: <b>' + esc(c0.nome) + '</b></span>' + cores.map((c, k) => '<button class="sw" style="--c:' + esc(/^#[0-9a-f]{3,8}$/i.test(c.hex || '') ? c.hex : '#888') + '" aria-pressed="' + (k === 0) + '" data-k="' + k + '" aria-label="' + esc(c.nome) + '" title="' + esc(c.nome) + '"></button>').join('') + '</div>' : '')
     + (specs ? '<dl class="sp">' + specs + '</dl>' : '')
@@ -283,6 +284,8 @@ grid.addEventListener('click', e => {
   upd(c);
 });
 document.getElementById('aviso').hidden = !C.avisoExemplo;
+const irPara = () => { const h = location.hash; if (!/^#p-[a-z0-9-]+$/.test(h)) return; const el = document.getElementById(h.slice(1)); if (el) { el.scrollIntoView({block:'center'}); el.style.outline = '3px solid var(--g)'; setTimeout(() => el.style.outline = '', 2500); } };
+irPara(); window.addEventListener('hashchange', irPara);
 
 // Contato
 const items = [
