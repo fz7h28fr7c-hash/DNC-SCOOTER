@@ -6,7 +6,7 @@ Saída: catalogo-facebook.csv e fotos quadradas em img/feed/*.jpg
 import csv, json, os, re, unicodedata
 from PIL import Image
 
-SITE = "https://dnc-scooter.netlify.app"
+SITE = "https://dncscooters.com"
 MARCA = "DNC Scooters"
 
 
