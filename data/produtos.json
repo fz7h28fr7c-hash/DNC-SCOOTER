@@ -10,9 +10,11 @@
       "autonomia": "Até 50 km",
       "velocidade": "32 km/h (bloqueada)",
       "outras": "Freio a disco, 3 velocidades, ré, alarme e som",
-      "avista": 7490.0,
+      "avista": 6990.0,
       "maxParcelas": null,
-      "capacidade": "Até 200 kg"
+      "capacidade": "Até 200 kg",
+      "precoDe": 7490.0,
+      "destaque": true
     },
     {
       "ativo": true,

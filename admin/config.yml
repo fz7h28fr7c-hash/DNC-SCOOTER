@@ -51,6 +51,8 @@ collections:
               - { label: "Velocidade máxima", name: "velocidade", widget: "string", required: false }
               - { label: "Capacidade (peso máximo)", name: "capacidade", widget: "string", required: false, hint: "Ex.: Até 200 kg" }
               - { label: "Outras informações", name: "outras", widget: "string", required: false, hint: "Opcional. Ex.: Freio a disco, Ré, Alarme" }
+              - { label: "Oferta em destaque", name: "destaque", widget: "boolean", default: false, required: false, hint: "Mostra o card grande, no topo, com faixa de oferta." }
+              - { label: "Preço antigo (De R$) — para promoção", name: "precoDe", widget: "number", value_type: "float", required: false, hint: "Preencha só se estiver em promoção. Ex.: 7490 (e o preço à vista com desconto abaixo)." }
               - { label: "Preço à vista (R$)", name: "avista", widget: "number", value_type: "float", required: false, hint: "Vazio = mostra 'Consulte o valor'" }
               - { label: "Máximo de parcelas (opcional)", name: "maxParcelas", widget: "number", value_type: "int", required: false, hint: "Vazio = usa todas as parcelas da tabela de taxas. Ex.: 6 limita este produto a 6x." }
 
