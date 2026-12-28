@@ -18,6 +18,37 @@
     },
     {
       "ativo": true,
+      "nome": "X21",
+      "categoria": "Pneu Largo",
+      "foto": "img/produtos/x21-pneu-largo-preto.webp",
+      "cores": [
+        {
+          "nome": "Preto",
+          "hex": "#111111",
+          "foto": "img/produtos/x21-pneu-largo-preto.webp"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#8a8d92",
+          "foto": ""
+        },
+        {
+          "nome": "Vinho",
+          "hex": "#6d1020",
+          "foto": ""
+        }
+      ],
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 60 km",
+      "velocidade": "32 km/h (até 60 km/h desbloqueada)",
+      "capacidade": "Até 200 kg",
+      "outras": "",
+      "avista": 7990.0,
+      "maxParcelas": null
+    },
+    {
+      "ativo": true,
       "nome": "X-Harley - 1000W",
       "categoria": "Scooters",
       "foto": "img/produtos/x-harley-1000w-preto.webp",
@@ -412,37 +443,6 @@
       "outras": "",
       "avista": 2490.0,
       "foto": "img/produtos/mini-moto-flamejante.webp",
-      "maxParcelas": null
-    },
-    {
-      "ativo": true,
-      "nome": "X21",
-      "categoria": "Pneu Largo",
-      "foto": "img/produtos/x21-pneu-largo-preto.webp",
-      "cores": [
-        {
-          "nome": "Preto",
-          "hex": "#111111",
-          "foto": "img/produtos/x21-pneu-largo-preto.webp"
-        },
-        {
-          "nome": "Cinza",
-          "hex": "#8a8d92",
-          "foto": ""
-        },
-        {
-          "nome": "Vinho",
-          "hex": "#6d1020",
-          "foto": ""
-        }
-      ],
-      "etiqueta": "Novidade",
-      "motor": "1000W",
-      "autonomia": "Até 60 km",
-      "velocidade": "32 km/h (até 60 km/h desbloqueada)",
-      "capacidade": "Até 200 kg",
-      "outras": "",
-      "avista": 7990.0,
       "maxParcelas": null
     }
   ]
