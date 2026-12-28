@@ -506,6 +506,20 @@
       "avista": 6990.0,
       "foto": "img/produtos/retro-media-1000w-branco.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Vespa Capuccino - 1000W",
+      "categoria": "Retrô",
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 180 kg",
+      "outras": "",
+      "avista": 7990.0,
+      "foto": "img/produtos/vespa-capuccino-1000w-capuccino.webp",
+      "maxParcelas": null
     }
   ]
 }
