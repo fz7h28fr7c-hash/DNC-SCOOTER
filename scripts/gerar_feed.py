@@ -45,6 +45,8 @@ for p in produtos:
     cores = [c for c in (p.get("cores") or []) if c and c.get("nome")]
     variantes = cores if len(cores) > 1 else [None]
     for c in variantes:
+        if c and not c.get("foto"):
+            continue  # cor sem foto própria fica fora do feed
         foto = (c or {}).get("foto") or p.get("foto")
         if not foto:
             continue
