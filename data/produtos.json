@@ -4,7 +4,7 @@
       "ativo": true,
       "nome": "X-13 Carbono - 1000W",
       "categoria": "Scooters",
-      "foto": "img/produtos/x-13-carbono-1000w.webp",
+      "foto": "img/produtos/x-13-carbono-1000w-preto.webp",
       "etiqueta": "Mais vendida",
       "motor": "1000W",
       "autonomia": "Até 50 km",
@@ -14,7 +14,24 @@
       "maxParcelas": null,
       "capacidade": "Até 200 kg",
       "precoDe": 7490.0,
-      "destaque": true
+      "destaque": true,
+      "cores": [
+        {
+          "nome": "Preto",
+          "hex": "#111111",
+          "foto": "img/produtos/x-13-carbono-1000w-preto.webp"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#8a8d92",
+          "foto": ""
+        },
+        {
+          "nome": "Bordô",
+          "hex": "#5e1224",
+          "foto": ""
+        }
+      ]
     },
     {
       "ativo": true,
