@@ -35,6 +35,20 @@
     },
     {
       "ativo": true,
+      "nome": "X-19 - 1000W",
+      "categoria": "Pneu Largo",
+      "foto": "img/produtos/x-19-1000w-prata.webp",
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 60 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 200 kg",
+      "outras": "",
+      "avista": 7990.0,
+      "maxParcelas": null
+    },
+    {
+      "ativo": true,
       "nome": "X-21 - 1000W",
       "categoria": "Pneu Largo",
       "foto": "img/produtos/x21-pneu-largo-preto.webp",
