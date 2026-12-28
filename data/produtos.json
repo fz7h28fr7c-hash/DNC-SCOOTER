@@ -3,7 +3,7 @@
     {
       "ativo": true,
       "nome": "X-13 - 1000W",
-      "categoria": "Scooters",
+      "categoria": "Pneu Largo",
       "foto": "img/produtos/x-13-carbono-1000w-preto.webp",
       "etiqueta": "Mais vendida",
       "motor": "1000W",
@@ -45,7 +45,24 @@
       "capacidade": "Até 200 kg",
       "outras": "",
       "avista": 7990.0,
-      "maxParcelas": null
+      "maxParcelas": null,
+      "cores": [
+        {
+          "nome": "Carbono",
+          "hex": "#9a9ea3",
+          "foto": "img/produtos/x-19-1000w-prata.webp"
+        },
+        {
+          "nome": "Cinza",
+          "hex": "#6b6e72",
+          "foto": ""
+        },
+        {
+          "nome": "Bordô",
+          "hex": "#5e1224",
+          "foto": ""
+        }
+      ]
     },
     {
       "ativo": true,
@@ -81,7 +98,7 @@
     {
       "ativo": true,
       "nome": "X-Harley - 1000W",
-      "categoria": "Scooters",
+      "categoria": "Pneu Largo",
       "foto": "img/produtos/x-harley-1000w-preto.webp",
       "cores": [
         {
@@ -107,7 +124,7 @@
     {
       "ativo": true,
       "nome": "X-25 - 1000W",
-      "categoria": "Scooters",
+      "categoria": "Pneu Largo",
       "foto": "img/produtos/x-21-1000w-vermelho.webp",
       "cores": [
         {
