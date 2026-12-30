@@ -520,6 +520,20 @@
       "avista": 7990.0,
       "foto": "img/produtos/vespa-capuccino-1000w-capuccino.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Jeep Adventure",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "150W",
+      "autonomia": "60 a 80 minutos",
+      "velocidade": "15 km/h",
+      "capacidade": "Até 30 kg",
+      "outras": "",
+      "avista": 1290.0,
+      "foto": "img/produtos/jeep-adventure-vermelho.webp",
+      "maxParcelas": null
     }
   ]
 }
