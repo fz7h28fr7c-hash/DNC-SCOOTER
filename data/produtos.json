@@ -576,6 +576,20 @@
       "avista": 599.0,
       "foto": "img/produtos/quadriciclo-kids-vermelho.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Mini Moto Cross",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "150W",
+      "autonomia": "60 a 80 minutos",
+      "velocidade": "15 km/h",
+      "capacidade": "Até 30 kg",
+      "outras": "",
+      "avista": 1490.0,
+      "foto": "img/produtos/mini-moto-cross-verde.webp",
+      "maxParcelas": null
     }
   ]
 }
