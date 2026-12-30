@@ -590,6 +590,20 @@
       "avista": 1490.0,
       "foto": "img/produtos/mini-moto-cross-verde.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Mini Vespa",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "150W",
+      "autonomia": "60 a 80 minutos",
+      "velocidade": "15 km/h",
+      "capacidade": "Até 30 kg",
+      "outras": "",
+      "avista": 990.0,
+      "foto": "img/produtos/mini-vespa-rosa.webp",
+      "maxParcelas": null
     }
   ]
 }
