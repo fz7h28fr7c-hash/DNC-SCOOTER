@@ -548,6 +548,20 @@
       "avista": 790.0,
       "foto": "img/produtos/porsche-rosa-rosa.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Porsche",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "150W",
+      "autonomia": "60 a 80 minutos",
+      "velocidade": "15 km/h",
+      "capacidade": "Até 30 kg",
+      "outras": "",
+      "avista": 2790.0,
+      "foto": "img/produtos/porsche-amarelo.webp",
+      "maxParcelas": null
     }
   ]
 }
