@@ -618,6 +618,20 @@
       "avista": 5990.0,
       "foto": "img/produtos/seige-preto.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "AG-T1",
+      "categoria": "Scooters",
+      "etiqueta": "Novidade",
+      "motor": "1000W",
+      "autonomia": "Até 50 km",
+      "velocidade": "32 km/h",
+      "capacidade": "Até 220 kg",
+      "outras": "",
+      "avista": 7990.0,
+      "foto": "img/produtos/ag-t1-branco.webp",
+      "maxParcelas": null
     }
   ]
 }
