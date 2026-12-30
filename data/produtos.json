@@ -604,6 +604,20 @@
       "avista": 990.0,
       "foto": "img/produtos/mini-vespa-rosa.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Seige",
+      "categoria": "E-Bike",
+      "etiqueta": "Novidade",
+      "motor": "800W",
+      "autonomia": "Até 50 km",
+      "velocidade": "15 km/h",
+      "capacidade": "Até 180 kg",
+      "outras": "",
+      "avista": 5990.0,
+      "foto": "img/produtos/seige-preto.webp",
+      "maxParcelas": null
     }
   ]
 }
