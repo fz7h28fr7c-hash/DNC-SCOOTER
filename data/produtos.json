@@ -534,6 +534,20 @@
       "avista": 1290.0,
       "foto": "img/produtos/jeep-adventure-vermelho.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Porsche Rosa",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "150W",
+      "autonomia": "60 a 80 minutos",
+      "velocidade": "15 km/h",
+      "capacidade": "Até 30 kg",
+      "outras": "",
+      "avista": 790.0,
+      "foto": "img/produtos/porsche-rosa-rosa.webp",
+      "maxParcelas": null
     }
   ]
 }
