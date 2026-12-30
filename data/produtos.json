@@ -562,6 +562,20 @@
       "avista": 2790.0,
       "foto": "img/produtos/porsche-amarelo.webp",
       "maxParcelas": null
+    },
+    {
+      "ativo": true,
+      "nome": "Quadriciclo Kids",
+      "categoria": "Infantis",
+      "etiqueta": "Novidade",
+      "motor": "150W",
+      "autonomia": "60 a 80 minutos",
+      "velocidade": "15 km/h",
+      "capacidade": "Até 30 kg",
+      "outras": "",
+      "avista": 599.0,
+      "foto": "img/produtos/quadriciclo-kids-vermelho.webp",
+      "maxParcelas": null
     }
   ]
 }
